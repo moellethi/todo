@@ -1,0 +1,41 @@
+<div class="page">
+  <div class="panel">
+    <h1>To-Do List</h1>
+
+    <div class="input-row">
+      <input
+        type="text"
+        class="task-input"
+        placeholder="Add a task..."
+        [(ngModel)]="newTaskTitle"
+        name="newTaskTitle"
+        (keyup.enter)="addTask()"
+        autocomplete="off"
+      />
+      <button
+        type="button"
+        class="btn btn-add"
+        (click)="addTask()"
+        [disabled]="!newTaskTitle.trim()"
+      >
+        Add
+      </button>
+    </div>
+
+    @if (tasks.length === 0) {
+      <p class="empty-state">No tasks yet.</p>
+    } @else {
+      <ul class="task-list">
+        @for (task of tasks; track task) {
+          <app-todo-item
+            [task]="task"
+            (toggleComplete)="toggleComplete(task)"
+            (delete)="deleteTask(task)"
+          />
+        }
+      </ul>
+    }
+
+    <p class="counter">Total Tasks: {{ totalTasks }} &middot; Completed: {{ completedCount }}</p>
+  </div>
+</div>

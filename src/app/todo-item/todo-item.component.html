@@ -1,0 +1,12 @@
+<li class="task-item">
+  <span class="task-title" [ngClass]="{ 'task-title--completed': task.completed }">
+    {{ task.title }}
+  </span>
+
+  <div class="task-actions">
+    <button type="button" class="btn btn-complete" (click)="onToggleComplete()">
+      {{ task.completed ? 'Undo' : 'Complete' }}
+    </button>
+    <button type="button" class="btn btn-delete" (click)="onDelete()">Delete</button>
+  </div>
+</li>

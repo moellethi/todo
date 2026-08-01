@@ -1,0 +1,49 @@
+/* ===========================================================
+   Design tokens — simple light theme
+   =========================================================== */
+:root {
+  --bg: #ffffff;
+  --bg-muted: #f5f6f8;
+  --border: #e2e4e8;
+
+  --accent: #3b6fe0;
+  --accent-hover: #2f5bc7;
+  --danger: #d9534f;
+  --danger-hover: #c9302c;
+
+  --text-primary: #1f2937;
+  --text-muted: #8a8f98;
+
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-muted);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
